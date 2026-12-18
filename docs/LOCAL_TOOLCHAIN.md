@@ -47,6 +47,14 @@ confirming the path exists.
 
 ## Verify before building
 
+Run the repository's checker (it is invoked through `sh`, so an executable bit is not required):
+
+```sh
+sh scripts/check-local-toolchain.sh
+```
+
+Then inspect the tool versions:
+
 ```sh
 java -version
 ./gradlew --version
