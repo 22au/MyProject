@@ -12,9 +12,15 @@ The current project already depends on:
 - Editor API, implementation, and Tree-Sitter modules
 - The existing Java and XML language-server modules
 
-The presence of the Kotlin Tree-sitter dependency is not proof that Kotlin
-highlighting is correctly registered for every editor mode. It also does not
-provide Kotlin semantic analysis.
+The implementation includes a KotlinLanguage class backed by TSLanguageKotlin,
+and the editor module depends on the Kotlin Tree-sitter grammar. KotlinLanguage
+currently passes the `kt` language type to TreeSitterLanguage. It also declares
+`kts` as a constant, but the registration path must be checked to confirm that
+Gradle Kotlin scripts are mapped to it.
+
+KotlinLanguage does not override IDELanguage.languageServer. The base class
+therefore returns null, so the standard LSP-backed completion and formatting
+path is not connected to a Kotlin server.
 
 ## Feature boundaries
 
